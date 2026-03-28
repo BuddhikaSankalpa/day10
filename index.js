@@ -3,8 +3,10 @@ import mongoose from 'mongoose'
 import userRouter from './routers/userRouter.js'
 import authenticate from './middlewares/authenticate.js'
 import productRouter from './routers/productRouter.js'
+import dotenv from 'dotenv'
+dotenv.config()
 
-const mongoDBURI = "mongodb+srv://admin:1234@cluster0.x7bfw3z.mongodb.net/?appName=Cluster0"
+const mongoDBURI = process.env.MONGODB_URI
 
 mongoose.connect(mongoDBURI).then(
     ()=>{

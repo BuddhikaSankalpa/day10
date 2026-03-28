@@ -1,6 +1,8 @@
 import User from "../models/user.js"
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
+import dotenv from 'dotenv'
+dotenv.config()
 
 
 export async function createUser(req,res){
@@ -41,8 +43,7 @@ export async function loginUser(req,res){
         const password = req.body.password
 
         if(email == null || password == null){
-            //res.json({message : "Email and password are required"})
-            //with status code
+
             res.status(400).json({message : "Email and password are required"})
             return
         }
@@ -71,7 +72,7 @@ export async function loginUser(req,res){
                     isEmailVerified : user.isEmailVerified,
                     image : user.image
                 },
-                "secretkey99!!!!"
+                process.env.JWT_SECRET_KEY,
             )
 
             res.json({message : "Login successful", token : token})
